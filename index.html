@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#020617">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>Crypto Elite Terminal Pro - نسخه کامل آیپد و موبایل</title>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Vazirmatn', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        html { -webkit-text-size-adjust: 100%; }
+        body {
+            font-family: 'Vazirmatn', sans-serif;
+            background-color: #020617;
+            color: #f8fafc;
+            min-height: 100vh;
+            min-height: 100svh;
+            padding-top: max(1rem, env(safe-area-inset-top));
+            padding-bottom: max(1rem, env(safe-area-inset-bottom));
+        }
+        a { -webkit-tap-highlight-color: transparent; }
+        .glass-card {
+            -webkit-backdrop-filter: blur(24px);
+            backdrop-filter: blur(24px);
+        }
+        .glass-card { background: rgba(15, 23, 42, 0.9); -webkit-backdrop-filter: blur(24px); backdrop-filter: blur(24px); border: 1px solid rgba(255, 255, 255, 0.08); box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6); }
+        .neon-glow { box-shadow: 0 0 50px rgba(16, 185, 129, 0.2); }
+        .gradient-text { background: linear-gradient(135deg, #34d399 0%, #38bdf8 50%, #818cf8 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .pulse-dot { width: 10px; height: 10px; background-color: #10b981; border-radius: 50%; box-shadow: 0 0 20px #10b981; animation: pulse 2s infinite; }
+        @keyframes pulse { 0% { transform: scale(0.95); opacity: 0.8; } 50% { transform: scale(1.35); opacity: 1; } 100% { transform: scale(0.95); opacity: 0.8; } }
+        .token-card { transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+        .token-card:hover { transform: translateY(-4px); border-color: rgba(52, 211, 153, 0.6); box-shadow: 0 12px 35px -10px rgba(52, 211, 153, 0.35); }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #020617; }
+        ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 4px; }
+    </style>
+
+    <meta name="theme-color" content="#020617">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Crypto Elite">
+    <link rel="manifest" href="./manifest.webmanifest">
+    <link rel="apple-touch-icon" href="./icon-192.png">
+
+</head>
+<body class="min-h-screen p-4 md:p-8">
+
+    <div class="max-w-7xl mx-auto">
+        <!-- Header Section -->
+        <header class="glass-card rounded-3xl p-6 md:p-8 mb-8 flex flex-col lg:flex-row justify-between items-center gap-6 neon-glow border border-emerald-500/20">
+            <div class="flex items-center gap-5">
+                <div class="bg-gradient-to-tr from-emerald-600 via-teal-600 to-cyan-500 p-4 rounded-2xl shadow-2xl shadow-emerald-500/40">
+                    <svg class="w-10 h-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path></svg>
+                </div>
+                <div>
+                    <h1 class="text-2xl md:text-3xl font-black gradient-text">CRYPTO ELITE SMART TERMINAL</h1>
+                    <p class="text-slate-300 text-xs md:text-sm font-medium mt-1 leading-relaxed">داشبورد هوشمند و خودکار تحلیل بازار، اخبار کلان و سبد سرمایه‌گذاری حرفه‌ای</p>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-4 bg-gradient-to-l from-slate-900 via-emerald-950/60 to-slate-900 px-6 py-3.5 rounded-2xl border border-emerald-500/40 shadow-xl">
+                <div class="p-2.5 bg-emerald-500/20 text-emerald-400 rounded-xl border border-emerald-500/40 shadow-inner">
+                    <svg class="w-6 h-6 animate-bounce" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                </div>
+                <div>
+                    <div class="flex items-center gap-2 mb-1">
+                        <span class="pulse-dot"></span>
+                        <span class="text-xs font-bold text-emerald-400 tracking-wide">متصل به صرافی و بازار جهانی</span>
+                    </div>
+                    <div class="flex items-center gap-3 text-xs font-mono font-bold text-emerald-300">
+                        <span id="live-time">--:--:--</span>
+                        <span class="text-slate-500">|</span>
+                        <span id="live-date" class="text-slate-300 font-sans font-medium text-[11px]">----/--/--</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Top Ticker Bar: 10 Assets in 2 Rows -->
+        <div class="mb-8">
+            <h3 class="text-xs md:text-sm font-bold text-slate-300 mb-4 flex items-center gap-2">
+                <span>⚡ نوار قیمت لحظه‌ای ۱۰ ارز برتر (ردیف اول: ۵ ارز کلیدی | ردیف دوم: ۵ ارز رشد) - کلیک برای ورود به والکس</span>
+            </h3>
+            
+            <div class="space-y-3">
+                <!-- Row 1 -->
+                <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3">
+                    <a href="https://wallex.ir/" target="_blank" rel="noopener noreferrer" class="glass-card p-3.5 rounded-2xl text-center token-card block border-emerald-500/30">
+                        <div class="text-[11px] font-bold text-emerald-400 mb-1">1. BTC (بیت‌کوین)</div>
+                        <div id="ticker-btc" class="text-sm font-black text-white">$79,420</div>
+                        <div id="change-btc" class="text-[10px] mt-0.5 text-emerald-400 font-bold">+2.41٪</div>
+                    </a>
+                    <a href="https://wallex.ir/" target="_blank" rel="noopener noreferrer" class="glass-card p-3.5 rounded-2xl text-center token-card block border-emerald-500/30">
+                        <div class="text-[11px] font-bold text-teal-400 mb-1">2. TRX (ترون)</div>
+                        <div id="ticker-trx" class="text-sm font-black text-white">$0.284</div>
+                        <div id="change-trx" class="text-[10px] mt-0.5 text-emerald-400 font-bold">+4.12٪</div>
+                    </a>
+                    <a href="https://wallex.ir/" target="_blank" rel="noopener noreferrer" class="glass-card p-3.5 rounded-2xl text-center token-card block border-emerald-500/30">
+                        <div class="text-[11px] font-bold text-cyan-400 mb-1">3. SOL (سولانا)</div>
+                        <div id="ticker-sol" class="text-sm font-black text-white">$195.40</div>
+                        <div id="change-sol" class="text-[10px] mt-0.5 text-emerald-400 font-bold">+3.75٪</div>
+                    </a>
+                    <a href="https://wallex.ir/" target="_blank" rel="noopener noreferrer" class="glass-card p-3.5 rounded-2xl text-center token-card block border-emerald-500/30">
+                        <div class="text-[11px] font-bold text-emerald-300 mb-1">4. RENDER (رندر)</div>
+                        <div id="ticker-render" class="text-sm font-black text-white">$8.45</div>
+                        <div id="change-render" class="text-[10px] mt-0.5 text-emerald-400 font-bold">+6.30٪</div>
+                    </a>
+                    <a href="https://wallex.ir/" target="_blank" rel="noopener noreferrer" class="glass-card p-3.5 rounded-2xl text-center token-card block border-emerald-500/30 col-span-2 sm:col-span-1">
+                        <div class="text-[11px] font-bold text-teal-300 mb-1">5. LINK (چین‌لینک)</div>
+                        <div id="ticker-link" class="text-sm font-black text-white">$18.90</div>
+                        <div id="change-link" class="text-[10px] mt-0.5 text-emerald-400 font-bold">+1.85٪</div>
+                    </a>
+                </div>
+
+                <!-- Row 2 -->
+                <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3">
+                    <a href="https://wallex.ir/" target="_blank" rel="noopener noreferrer" class="glass-card p-3 rounded-2xl text-center token-card block border-emerald-500/20">
+                        <div class="text-[11px] font-bold text-cyan-300 mb-1">6. AVAX (آوالانچ)</div>
+                        <div id="ticker-avax" class="text-xs font-black text-white">$38.20</div>
+                        <div id="change-avax" class="text-[10px] mt-0.5 text-emerald-400 font-bold">+2.10٪</div>
+                    </a>
+                    <a href="https://wallex.ir/" target="_blank" rel="noopener noreferrer" class="glass-card p-3 rounded-2xl text-center token-card block border-emerald-500/20">
+                        <div class="text-[11px] font-bold text-emerald-400 mb-1">7. TAO (بیت‌تنسور)</div>
+                        <div id="ticker-tao" class="text-xs font-black text-white">$540.00</div>
+                        <div id="change-tao" class="text-[10px] mt-0.5 text-emerald-400 font-bold">+5.40٪</div>
+                    </a>
+                    <a href="https://wallex.ir/" target="_blank" rel="noopener noreferrer" class="glass-card p-3 rounded-2xl text-center token-card block border-emerald-500/20">
+                        <div class="text-[11px] font-bold text-teal-400 mb-1">8. NEAR (نیر)</div>
+                        <div id="ticker-near" class="text-xs font-black text-white">$6.10</div>
+                        <div id="change-near" class="text-[10px] mt-0.5 text-emerald-400 font-bold">+1.20٪</div>
+                    </a>
+                    <a href="https://wallex.ir/" target="_blank" rel="noopener noreferrer" class="glass-card p-3 rounded-2xl text-center token-card block border-emerald-500/20">
+                        <div class="text-[11px] font-bold text-cyan-400 mb-1">9. POL (پالیگان)</div>
+                        <div id="ticker-pol" class="text-xs font-black text-white">$0.55</div>
+                        <div id="change-pol" class="text-[10px] mt-0.5 text-rose-400 font-bold">-0.80٪</div>
+                    </a>
+                    <a href="https://wallex.ir/" target="_blank" rel="noopener noreferrer" class="glass-card p-3 rounded-2xl text-center token-card block border-emerald-500/20 col-span-2 sm:col-span-1">
+                        <div class="text-[11px] font-bold text-emerald-300 mb-1">10. UMA (یوما)</div>
+                        <div id="ticker-uma" class="text-xs font-black text-white">$3.15</div>
+                        <div id="change-uma" class="text-[10px] mt-0.5 text-rose-400 font-bold">-0.75٪</div>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Grid Sections (Deep Analyses) -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-8">
+            <div class="glass-card rounded-3xl p-7 border-t-4 border-t-emerald-500">
+                <div class="flex items-center gap-3 mb-5">
+                    <div class="p-3 bg-emerald-500/10 text-emerald-400 rounded-xl text-xl">📰</div>
+                    <h2 class="text-base md:text-lg font-black text-white">تحلیل جامع اخبار و وضعیت کلان بازار</h2>
+                </div>
+                <p class="text-slate-300 text-xs md:text-sm leading-relaxed">
+                    بیت‌کوین در محدوده ۷۷k-۸۱k در حال تثبیت است. ورود سرمایه سنگین به ETFها و افت دامیننس به ۵۱٪ نشان‌دهنده چرخش نقدینگی قدرتمند به سمت آلت‌کوین‌های مستعد است.
+                </p>
+            </div>
+
+            <div class="glass-card rounded-3xl p-7 border-t-4 border-t-teal-500">
+                <div class="flex items-center gap-3 mb-5">
+                    <div class="p-3 bg-teal-500/10 text-teal-400 rounded-xl text-xl">📈</div>
+                    <h2 class="text-base md:text-lg font-black text-white">تحلیل تکنیکال و شاخص‌های مومنتوم</h2>
+                </div>
+                <p class="text-slate-300 text-xs md:text-sm leading-relaxed">
+                    اندیکاتور RSI در محدوده تعادلی قرار دارد. فشارهای فروش تخلیه شده و حمایت‌های هفتگی معتبر برای انباشت پله‌ای فعال شده‌اند.
+                </p>
+            </div>
+
+            <div class="glass-card rounded-3xl p-7 border-t-4 border-t-cyan-500">
+                <div class="flex items-center gap-3 mb-5">
+                    <div class="p-3 bg-cyan-500/10 text-cyan-400 rounded-xl text-xl">📑</div>
+                    <h2 class="text-base md:text-lg font-black text-white">تحلیل فاندامنتال و ارزش ذاتی پروژه‌ها</h2>
+                </div>
+                <p class="text-slate-300 text-xs md:text-sm leading-relaxed">
+                    تمرکز بر پروژه‌های دارای درآمد واقعی، فناوری هوش مصنوعی غیرمتمرکز، اوراکل‌های امن و زیرساخت‌های مقیاس‌پذیر لایه ۱ و ۲.
+                </p>
+            </div>
+        </div>
+
+        <!-- Top 10 Recommendations Section -->
+        <div class="glass-card rounded-3xl p-6 md:p-8 border border-emerald-500/30 neon-glow mb-8">
+            <div class="flex flex-col md:flex-row justify-between items-center mb-8 gap-4 border-b border-slate-800 pb-5">
+                <div class="flex items-center gap-4">
+                    <div class="p-3.5 bg-gradient-to-tr from-emerald-500 to-teal-600 text-white rounded-2xl shadow-lg">💎</div>
+                    <div>
+                        <h2 class="text-xl md:text-2xl font-black text-white">۱۰ پیشنهاد طلایی برتر خرید (کلیک برای ورود به صرافی والکس)</h2>
+                        <p class="text-slate-300 text-xs mt-1">با کلیک روی هر کارت، مستقیماً به صرافی ایرانی والکس هدایت می‌شوید.</p>
+                    </div>
+                </div>
+                <div class="px-4 py-2 bg-emerald-500/10 border border-emerald-500/30 rounded-xl text-emerald-400 text-xs font-bold">
+                    مجموع تخصیص سبد: ۱۰۰٪
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                <a href="https://wallex.ir/" target="_blank" rel="noopener noreferrer" class="bg-slate-900/80 p-5 rounded-2xl border border-slate-800 token-card block">
+                    <div class="flex justify-between items-center mb-2">
+                        <span class="font-black text-sm text-cyan-400 flex items-center gap-2">1. TRON (TRX) <span class="text-[10px] bg-cyan-500/10 text-cyan-300 px-2.5 py-0.5 rounded font-bold">ورود به والکس ↗</span></span>
+                        <span class="px-3 py-1 bg-cyan-500/20 text-cyan-300 rounded-xl text-xs font-bold">تخصیص: ۲۰٪</span>
+                    </div>
+                    <p class="text-xs text-slate-300 leading-relaxed">پادشاه نقل‌وانتقالات تتر با کارمزد ناچیز و حجم تراکنش رکورددار.</p>
+                </a>
+                <a href="https://wallex.ir/" target="_blank" rel="noopener noreferrer" class="bg-slate-900/80 p-5 rounded-2xl border border-slate-800 token-card block">
+                    <div class="flex justify-between items-center mb-2">
+                        <span class="font-black text-sm text-indigo-400 flex items-center gap-2">2. Solana (SOL) <span class="text-[10px] bg-indigo-500/10 text-indigo-300 px-2.5 py-0.5 rounded font-bold">ورود به والکس ↗</span></span>
+                        <span class="px-3 py-1 bg-indigo-500/20 text-indigo-300 rounded-xl text-xs font-bold">تخصیص: ۱۵٪</span>
+                    </div>
+                    <p class="text-xs text-slate-300 leading-relaxed">سرعت پردازش فوق‌العاده بالا و اکوسیستم پویای دیفای.</p>
+                </a>
+                <a href="https://wallex.ir/" target="_blank" rel="noopener noreferrer" class="bg-slate-900/80 p-5 rounded-2xl border border-slate-800 token-card block">
+                    <div class="flex justify-between items-center mb-2">
+                        <span class="font-black text-sm text-teal-400 flex items-center gap-2">3. Render (RENDER) <span class="text-[10px] bg-teal-500/10 text-teal-300 px-2.5 py-0.5 rounded font-bold">ورود به والکس ↗</span></span>
+                        <span class="px-3 py-1 bg-teal-500/20 text-teal-300 rounded-xl text-xs font-bold">تخصیص: ۱۲٪</span>
+                    </div>
+                    <p class="text-xs text-slate-300 leading-relaxed">پیشتاز ابری پردازش هوش مصنوعی و رندرینگ گرافیکی غیرمتمرکز.</p>
+                </a>
+                <a href="https://wallex.ir/" target="_blank" rel="noopener noreferrer" class="bg-slate-900/80 p-5 rounded-2xl border border-slate-800 token-card block">
+                    <div class="flex justify-between items-center mb-2">
+                        <span class="font-black text-sm text-purple-400 flex items-center gap-2">4. Chainlink (LINK) <span class="text-[10px] bg-purple-500/10 text-purple-300 px-2.5 py-0.5 rounded font-bold">ورود به والکس ↗</span></span>
+                        <span class="px-3 py-1 bg-purple-500/20 text-purple-300 rounded-xl text-xs font-bold">تخصیص: ۱۰٪</span>
+                    </div>
+                    <p class="text-xs text-slate-300 leading-relaxed">اوراکل استاندارد صنعت کریپتو و پل ارتباطی امن میان قراردادهای هوشمند.</p>
+                </a>
+                <a href="https://wallex.ir/" target="_blank" rel="noopener noreferrer" class="bg-slate-900/80 p-5 rounded-2xl border border-slate-800 token-card block">
+                    <div class="flex justify-between items-center mb-2">
+                        <span class="font-black text-sm text-blue-400 flex items-center gap-2">5. Avalanche (AVAX) <span class="text-[10px] bg-blue-500/10 text-blue-300 px-2.5 py-0.5 rounded font-bold">ورود به والکس ↗</span></span>
+                        <span class="px-3 py-1 bg-blue-500/20 text-blue-300 rounded-xl text-xs font-bold">تخصیص: ۸٪</span>
+                    </div>
+                    <p class="text-xs text-slate-300 leading-relaxed">معماری ساب‌نت‌های پیشرفته و پذیرش در نهادهای مالی سازمانی.</p>
+                </a>
+                <a href="https://wallex.ir/" target="_blank" rel="noopener noreferrer" class="bg-slate-900/80 p-5 rounded-2xl border border-slate-800 token-card block">
+                    <div class="flex justify-between items-center mb-2">
+                        <span class="font-black text-sm text-pink-400 flex items-center gap-2">6. Bittensor (TAO) <span class="text-[10px] bg-pink-500/10 text-pink-300 px-2.5 py-0.5 rounded font-bold">ورود به والکس ↗</span></span>
+                        <span class="px-3 py-1 bg-pink-500/20 text-pink-300 rounded-xl text-xs font-bold">تخصیص: ۸٪</span>
+                    </div>
+                    <p class="text-xs text-slate-300 leading-relaxed">شبکه هوش مصنوعی غیرمتمرکز برای آموزش مدل‌های یادگیری ماشین.</p>
+                </a>
+                <a href="https://wallex.ir/" target="_blank" rel="noopener noreferrer" class="bg-slate-900/80 p-5 rounded-2xl border border-slate-800 token-card block">
+                    <div class="flex justify-between items-center mb-2">
+                        <span class="font-black text-sm text-amber-400 flex items-center gap-2">7. Near Protocol (NEAR) <span class="text-[10px] bg-amber-500/10 text-amber-300 px-2.5 py-0.5 rounded font-bold">ورود به والکس ↗</span></span>
+                        <span class="px-3 py-1 bg-amber-500/20 text-amber-300 rounded-xl text-xs font-bold">تخصیص: ۷٪</span>
+                    </div>
+                    <p class="text-xs text-slate-300 leading-relaxed">پیشتاز انتزاع زنجیره‌ای و زیرساخت ماژولار هوش مصنوعی.</p>
+                </a>
+                <a href="https://wallex.ir/" target="_blank" rel="noopener noreferrer" class="bg-slate-900/80 p-5 rounded-2xl border border-slate-800 token-card block">
+                    <div class="flex justify-between items-center mb-2">
+                        <span class="font-black text-sm text-violet-400 flex items-center gap-2">8. Polygon (POL) <span class="text-[10px] bg-violet-500/10 text-violet-300 px-2.5 py-0.5 rounded font-bold">ورود به والکس ↗</span></span>
+                        <span class="px-3 py-1 bg-violet-500/20 text-violet-300 rounded-xl text-xs font-bold">تخصیص: ۷٪</span>
+                    </div>
+                    <p class="text-xs text-slate-300 leading-relaxed">راهکارهای قدرتمند لایه ۲ با پتانسیل بالای مقیاس‌پذیری.</p>
+                </a>
+                <a href="https://wallex.ir/" target="_blank" rel="noopener noreferrer" class="bg-slate-900/80 p-5 rounded-2xl border border-slate-800 token-card block">
+                    <div class="flex justify-between items-center mb-2">
+                        <span class="font-black text-sm text-yellow-400 flex items-center gap-2">9. UMA (Prediction Markets) <span class="text-[10px] bg-yellow-500/10 text-yellow-300 px-2.5 py-0.5 rounded font-bold">ورود به والکس ↗</span></span>
+                        <span class="px-3 py-1 bg-yellow-500/20 text-yellow-300 rounded-xl text-xs font-bold">تخصیص: ۶٪</span>
+                    </div>
+                    <p class="text-xs text-slate-300 leading-relaxed">ترند داغ بازارهای پیش‌بینی و اوراکل‌های داده‌های رویدادی.</p>
+                </a>
+                <a href="https://wallex.ir/" target="_blank" rel="noopener noreferrer" class="bg-slate-900/80 p-5 rounded-2xl border border-slate-800 token-card block">
+                    <div class="flex justify-between items-center mb-2">
+                        <span class="font-black text-sm text-rose-400 flex items-center gap-2">10. High-Risk Trend Token <span class="text-[10px] bg-rose-500/10 text-rose-300 px-2.5 py-0.5 rounded font-bold">ورود به والکس ↗</span></span>
+                        <span class="px-3 py-1 bg-rose-500/20 text-rose-300 rounded-xl text-xs font-bold">تخصیص: ۵٪</span>
+                    </div>
+                    <p class="text-xs text-slate-300 leading-relaxed">توکن‌های پرمخاطب جهت نوسان‌گیری سریع و سودهای مقطعی بالا.</p>
+                </a>
+            </div>
+        </div>
+
+        <footer class="glass-card rounded-3xl p-6 text-center text-xs text-slate-300 flex flex-col md:flex-row justify-between items-center gap-4 border border-slate-800">
+            <div>🚀 Crypto Elite Smart Terminal - نسخه کامل مخصوص آیپد</div>
+            <div class="text-emerald-400 font-bold bg-emerald-500/10 px-4 py-2 rounded-xl border border-emerald-500/20">⚠️ حد سود پیشنهادی: ۳۵٪ الی ۵۰٪</div>
+        </footer>
+    </div>
+
+    <script>
+        function updateClock() {
+            const now = new Date();
+            document.getElementById('live-time').innerText = now.toLocaleTimeString('fa-IR');
+            document.getElementById('live-date').innerText = now.toLocaleDateString('fa-IR', { year: 'numeric', month: 'long', day: 'numeric' });
+        }
+        setInterval(updateClock, 1000);
+        updateClock();
+
+        async function fetchPrices() {
+            try {
+                const res = await fetch('https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,tron,solana,render-token,chainlink,avalanche-2,bittensor,near,polygon-ecosystem-token,uma&vs_currencies=usd&include_24hr_change=true');
+                const data = await res.json();
+                if(data.bitcoin) document.getElementById('ticker-btc').innerText = `$${data.bitcoin.usd.toLocaleString()}`;
+                if(data.tron) document.getElementById('ticker-trx').innerText = `$${data.tron.usd.toLocaleString()}`;
+                if(data.solana) document.getElementById('ticker-sol').innerText = `$${data.solana.usd.toLocaleString()}`;
+                if(data['render-token']) document.getElementById('ticker-render').innerText = `$${data['render-token'].usd.toLocaleString()}`;
+                if(data.chainlink) document.getElementById('ticker-link').innerText = `$${data.chainlink.usd.toLocaleString()}`;
+                if(data['avalanche-2']) document.getElementById('ticker-avax').innerText = `$${data['avalanche-2'].usd.toLocaleString()}`;
+                if(data.bittensor) document.getElementById('ticker-tao').innerText = `$${data.bittensor.usd.toLocaleString()}`;
+                if(data.near) document.getElementById('ticker-near').innerText = `$${data.near.usd.toLocaleString()}`;
+                if(data['polygon-ecosystem-token']) document.getElementById('ticker-pol').innerText = `$${data['polygon-ecosystem-token'].usd.toLocaleString()}`;
+                if(data.uma) document.getElementById('ticker-uma').innerText = `$${data.uma.usd.toLocaleString()}`;
+                const changeMap = [
+                    ['btc', data.bitcoin], ['trx', data.tron], ['sol', data.solana],
+                    ['render', data['render-token']], ['link', data.chainlink],
+                    ['avax', data['avalanche-2']], ['tao', data.bittensor],
+                    ['near', data.near], ['pol', data['polygon-ecosystem-token']], ['uma', data.uma]
+                ];
+                changeMap.forEach(([symbol, asset]) => {
+                    if (!asset || typeof asset.usd_24h_change !== 'number') return;
+                    const el = document.getElementById(`change-${symbol}`);
+                    if (!el) return;
+                    const change = asset.usd_24h_change;
+                    el.innerText = `${change >= 0 ? '+' : ''}${change.toFixed(2)}٪`;
+                    el.classList.toggle('text-emerald-400', change >= 0);
+                    el.classList.toggle('text-rose-400', change < 0);
+                });
+            } catch(e) {
+                console.log("Offline mode active");
+            }
+        }
+        fetchPrices();
+        setInterval(fetchPrices, 60000);
+    </script>
+
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./service-worker.js").catch(err => {
+      console.warn("Service worker registration failed:", err);
+    });
+  });
+}
+</script>
+
+</body>
+</html>
